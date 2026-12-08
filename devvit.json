@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "<% name %>",
+  "name": "dailybutton",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -21,28 +21,26 @@
     "items": [
       {
         "label": "Create a new post",
-        "description": "<% name %>",
+        "description": "Daily Button",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
-      },
-      {
-        "label": "Example form",
-        "description": "Show a simple form",
-        "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/example-form"
       }
     ]
-  },
-  "forms": {
-    "exampleForm": "/internal/form/example-submit"
   },
   "triggers": {
     "onAppInstall": "/internal/triggers/on-app-install"
   },
   "scripts": {
-    "dev": "vite build --watch",
+    "dev": "vite build --watch --mode development",
     "build": "vite build"
+  },
+  "permissions": {
+    "redis": true,
+    "realtime": true,
+    "reddit": true
+  },
+  "dev": {
+    "subreddit": "dailybutton_dev"
   }
 }
